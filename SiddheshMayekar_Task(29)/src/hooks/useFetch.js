@@ -1,44 +1,32 @@
 import { useState, useEffect } from 'react'
 
-// This is my custom hook for fetching data
-// I learned that hooks are just functions that start with "use"
-// and they let me reuse logic across components
-
 function useFetch(url) {
-  // three states I need - the data itself, whether its loading, and any errors
   const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // dont fetch if no url was passed
-    if (!url) return
-
-    // set loading true when we start
-    setLoading(true)
-    setError(null) // clear previous errors
-
-    fetch(url)
-      .then((res) => {
-        // res.ok checks if status is 200-299
-        if (!res.ok) {
-          throw new Error('something went wrong, status: ' + res.status)
-        }
-        return res.json()
-      })
-      .then((json) => {
-        setData(json)
-        setLoading(false)
-      })
-      .catch((err) => {
-        // I had a bug here earlier where loading stayed true on error
-        // fixed by setting it to false in catch too
-        setError(err.message)
-        setLoading(false)
-      })
-  }, [url]) // url in dependency array means re-fetch if url changes
+    // Ignore results from requests that are no longer needed.
+    let active = true
+    async function getData() {
+      setLoading(true)
+      setError(null)
+      setData(null)
+      try {
+        const response = await fetch(url)
+        if (!response.ok) throw new Error('Request failed')
+        const result = await response.json()
+        if (active) setData(result)
+      } catch (err) {
+        if (active) setError(err.message)
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+    getData()
+    return () => { active = false }
+  }, [url]) // Run again if the URL changes.
 
   return { data, loading, error }
 }
-
 export default useFetch

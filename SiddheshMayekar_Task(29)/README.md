@@ -1,25 +1,27 @@
-# Task 29 - Custom useFetch Hook
+# Task 29 - useFetch learning example
 
-## What is this task about?
+This AI-assisted reference demonstrates a custom React hook for fetching users from JSONPlaceholder. It is intended for study, not submission as independent work.
 
-This task is about building a custom React hook called `useFetch` that handles fetching data from an API. The goal is to understand how to use `useState` and `useEffect` together inside a reusable hook.
+## How it works
+- useState stores data, loading and error.
+- useEffect runs the request when the URL changes.
+- fetch requests the API; response.json converts the response into JavaScript data.
+- The hook returns all three states to App, which displays the appropriate result.
+- The cleanup flag prevents an outdated request from updating state.
 
-## What I built
+## How to run
+Install Node.js, open this folder in VS Code, and run:
 
-A custom hook at `src/hooks/useFetch.js` that:
-- takes a URL as input
-- fetches data from that URL
-- returns `data`, `loading`, and `error` states
+```sh
+npm install
+npm run dev
+```
+Open the local URL printed in the terminal.
 
-The main `App.jsx` uses this hook to fetch a list of users from `jsonplaceholder.typicode.com` and shows them on screen.
+## Design decisions
+The example uses a single user list and basic CSS to focus on the hook rather than visual design. The original API and Vite setup are retained.
 
-## What I learned
+## Practice and testing
+Try changing the API URL to an invalid endpoint, observe the error, then restore it. Use browser network throttling to observe loading. Explain each state in your own words and implement your own version.
 
-- Custom hooks are just regular functions that call other hooks like useState/useEffect
-- The dependency array in useEffect is important - putting `url` in it means the fetch re-runs whenever the URL changes
-- I need to handle three states: loading (while waiting), data (success), and error (something broke)
-- Checking `res.ok` is how you catch HTTP errors like 404 or 500, because fetch only throws on network failures
-
-
-## API used
-https://jsonplaceholder.typicode.com/users - free fake API for testing
+Browser testing and build verification have not been performed on this revised example.

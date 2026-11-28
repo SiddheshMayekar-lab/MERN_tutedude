@@ -1,0 +1,16 @@
+GET / 200
+PASS /: 200
+GET /home 200
+PASS /home: 200
+GET /about 200
+PASS /about: 200
+GET /contact 200
+PASS /contact: 200
+GET /services 200
+PASS /services: 200
+GET /style.css 200
+PASS /style.css: 200
+GET /missing 404
+PASS /missing: 404
+HEAD /home 200
+All route tests passed.

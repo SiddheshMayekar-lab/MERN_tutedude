@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #243247;
+}
+
+header {
+    background: #193553;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    padding: 9px 12px;
+    border-radius: 5px;
+}
+
+nav a.active,
+nav a:hover {
+    background: #365b80;
+}
+
+main {
+    max-width: 1000px;
+    margin: 65px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.panel {
+    background: white;
+    padding: 40px;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.tag {
+    color: #376c9c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.button,
+button {
+    display: inline-block;
+    background: #245b90;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cards a {
+    flex: 1;
+    min-width: 130px;
+    padding: 24px;
+    background: #edf3f9;
+    border-radius: 6px;
+    color: #245b90;
+    text-decoration: none;
+}
+
+.form-panel {
+    max-width: 460px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 16px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #b8c5d3;
+    border-radius: 5px;
+    font: inherit;
+}
+
+form button {
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    color: #627287;
+    padding: 20px;
+}
+
+@media(max-width: 550px) {
+    main {
+        margin: 30px auto;
+    }
+
+    .panel {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

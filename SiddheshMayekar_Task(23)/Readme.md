@@ -1,27 +1,15 @@
-# Landing Page (Task 23)
+# Greenwood Public Library
 
-This is a simple responsive landing page built using HTML and Tailwind CSS.
+Responsive editorial landing page for the Tutedude Tailwind CSS task.
 
-## Features Implemented
-- Responsive navbar
-- Mobile hamburger menu (JavaScript toggle)
-- Hero section with text and image
-- Features section using grid
-- Footer
+## Run
+Open index.html in a browser with internet access (Tailwind Play CDN is required). No installation or build step.
 
-## Responsive Design
-- Used flex-col for mobile and flex-row for larger screens
-- Grid layout changes from 1 column to 3 columns on medium screens
-- Navigation switches to hamburger menu on small screens
+## Features
+Sticky navigation, hero, six sections, gallery, bento values, editorial about, three membership tiers, testimonial, contact, events and footer. Native Tailwind utilities and extended animation configuration only. Local original SVG illustrations are included.
 
-## What I Learned
-- How Tailwind breakpoints (md, lg) work
-- How to structure responsive layouts
-- Basic JavaScript for menu toggle
+## Notes
+The reference video could not be accessed. Design follows the written brief. Library details, prices, events and testimonial are illustrative; email uses a reserved example domain, directions and social links are generic. No backend or payment processing. Replace demo details before real-world use.
 
-## How to Run
-1. Open index.html in browser
-2. Resize screen to test responsiveness
-
-## Author
-Siddhesh Mayekar
+## Deployment
+Upload this folder to a static hosting provider such as Netlify or GitHub Pages, then submit its public URL. No deployment has been performed.

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task 32 | To-Do API Planning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <header>Express.js / Task 32</header>
+        <h1>Identifying APIs for a To-Do List App</h1>
+        <p>Task 32 | Express.js | Siddhesh Mayekar</p>
+        <h2>1. Objective and data format</h2>
+        <p>Plan REST APIs that a React to-do list can use to add, view, edit, complete and delete tasks. This document
+            describes the expected behavior only; no server is implemented. The proposed local base URL is
+            http://localhost:3000/api/tasks. Requests with a body use Content-Type: application/json.</p>
+        <p>Example task: {&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            groceries&quot;,&quot;completed&quot;:false}. The ID shown is shortened for illustration. The server will
+            generate a UUID using crypto.randomUUID(), check uniqueness in storage, and keep the ID unchanged during
+            updates. A title must be a non-empty string; completed defaults to false.</p>
+        <h2>2. Create and read APIs</h2>
+        <h3>Add a task</h3>
+        <p class="endpoint">POST /api/tasks</p>
+        <p>Request: {&quot;title&quot;:&quot;Buy groceries&quot;}</p>
+        <p>Response: 201 Created — {&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            groceries&quot;,&quot;completed&quot;:false}</p>
+        <p>Reason: Creates a new task with a server-generated ID. Return 400 if the title is missing or invalid.</p>
+        <h3>Get all tasks</h3>
+        <p class="endpoint">GET /api/tasks</p>
+        <p>Request: No body. Optional query: ?completed=true or ?completed=false.</p>
+        <p>Response: 200 OK — [{&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            groceries&quot;,&quot;completed&quot;:false}]. Return [] when no tasks match.</p>
+        <p>Reason: Loads the list and optionally filters tasks by completion status. Invalid filter values return 400.
+        </p>
+        <h3>Get one task</h3>
+        <p class="endpoint">GET /api/tasks/:id</p>
+        <p>Request: No body. Example URL: /api/tasks/a1.</p>
+        <p>Response: 200 OK — {&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            groceries&quot;,&quot;completed&quot;:false}</p>
+        <p>Reason: Retrieves a specific task for viewing or editing. Return 404 if the task does not exist.</p>
+        <h2>3. Update and delete APIs</h2>
+        <h3>Edit a task</h3>
+        <p class="endpoint">PATCH /api/tasks/:id</p>
+        <p>Request: {&quot;title&quot;:&quot;Buy vegetables&quot;}</p>
+        <p>Response: 200 OK — {&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            vegetables&quot;,&quot;completed&quot;:false}</p>
+        <p>Reason: Updates the title without replacing the entire task. Return 400 for invalid input or 404 for an
+            unknown ID.</p>
+        <h3>Mark complete or pending</h3>
+        <p class="endpoint">PATCH /api/tasks/:id</p>
+        <p>Request: {&quot;completed&quot;:true} (use false to mark pending)</p>
+        <p>Response: 200 OK — {&quot;id&quot;:&quot;a1&quot;,&quot;title&quot;:&quot;Buy
+            vegetables&quot;,&quot;completed&quot;:true}</p>
+        <p>Reason: Uses the same update endpoint because completion is a task property. Accept only title and completed
+            fields, with at least one supplied; reject invalid types or unknown fields with 400. Return 404 for an
+            unknown ID.</p>
+        <h3>Delete a task</h3>
+        <p class="endpoint">DELETE /api/tasks/:id</p>
+        <p>Request: No body.</p>
+        <p>Response: 204 No Content — empty response body.</p>
+        <p>Reason: Removes a task by ID. Return 404 if the task does not exist.</p>
+        <h2>4. CRUD overview</h2>
+        <table>
+            <tr>
+                <th>Operation</th>
+                <th>HTTP method</th>
+            </tr>
+            <tr>
+                <td>Create</td>
+                <td>POST</td>
+            </tr>
+            <tr>
+                <td>Read</td>
+                <td>GET</td>
+            </tr>
+            <tr>
+                <td>Update</td>
+                <td>PATCH</td>
+            </tr>
+            <tr>
+                <td>Delete</td>
+                <td>DELETE</td>
+            </tr>
+        </table>
+        <h2>5. Challenges and error handling</h2>
+        <p>Validate inputs before saving. Use a consistent JSON error format, for example {&quot;error&quot;:&quot;Task
+            not found&quot;} for 404. Unexpected server errors should return 500 with a generic message. Persistent
+            storage will be needed to retain tasks after a restart. Configure CORS if React and Express run on different
+            origins. The React interface should handle failed requests and refresh its state after successful changes.
+            Authentication is outside the current single-user scope.</p>
+        <footer><a href="API_Planning.docx" download>Download original document</a> · Planning only, no live API.
+        </footer>
+    </main>
+</body>
+
+</html>

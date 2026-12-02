@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import * as controller from '../controllers/taskController.js';
+const router = Router();
+const handle = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
+router.get('/', handle(controller.getTasks));
+router.post('/', handle(controller.addTask));
+router.put('/:id', handle(controller.editTask));
+router.patch('/:id/status', handle(controller.changeStatus));
+router.delete('/:id', handle(controller.removeTask));
+export default router;

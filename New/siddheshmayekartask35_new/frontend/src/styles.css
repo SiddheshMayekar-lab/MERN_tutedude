@@ -1,0 +1,466 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1a1d16;
+  background: #f6f7f3;
+  font-synthesis: none;
+  line-height: 1.5;
+  --ink: #1a1d16;
+  --muted: #63695c;
+  --border: #e1e4da;
+  --lime: #d4f461;
+  --green: #415212;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+button:disabled { cursor: default; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid #66821e;
+  outline-offset: 4px;
+}
+
+.page-width {
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 69px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  margin-right: 10px;
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: #202719;
+  color: var(--lime);
+}
+
+.brand-icon svg { transform: rotate(-30deg); }
+
+.brand-dot { color: #698522; }
+
+.nav-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f0f3e9;
+  color: #3c482a;
+  font-size: .83rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.nav-link:hover { background: #e7edda; }
+
+main { padding: 32px 0 68px; }
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 253px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background-color: #141712;
+  background-image:
+    linear-gradient(90deg, #141712 0%, #141712 21%, rgb(20 23 18 / 93%) 32%, rgb(20 23 18 / 24%) 63%, transparent 100%),
+    url("./assets/dumbbell-hero.webp");
+  background-repeat: no-repeat;
+  background-position: center, right 45%;
+  background-size: cover, 74% auto;
+  color: #f8f9f3;
+}
+
+.hero-content { padding: 33px 44px 39px; }
+
+.hero h1 {
+  font-size: clamp(2.9rem, 5.65vw, 5.3rem);
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.085em;
+}
+
+.hero h1 span { color: var(--lime); }
+
+.hero p {
+  margin-top: 17px;
+  color: #d1d5c7;
+  font-size: 1rem;
+  letter-spacing: .015em;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  margin-top: 34px;
+}
+
+.workouts-section { scroll-margin-top: 24px; }
+
+.section-heading,
+.form-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading {
+  justify-content: space-between;
+  min-height: 39px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2,
+.form-heading h2 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+
+.workout-count {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #eef0e8;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.status-panel {
+  display: grid;
+  min-height: 245px;
+  padding: 24px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  border: 1px dashed #cdd3c2;
+  border-radius: 16px;
+  background: #fbfcf9;
+  color: var(--muted);
+  text-align: center;
+  font-size: .875rem;
+}
+
+.status-panel h3 {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  letter-spacing: -.025em;
+}
+
+.empty-icon {
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3eacb;
+  border-radius: 18px;
+  background: #f0f5e1;
+  color: #536523;
+}
+
+.empty-icon svg { transform: rotate(-22deg); }
+
+.status-panel [role="alert"] { max-width: 300px; }
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: .825rem;
+  font-weight: 730;
+}
+
+.text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.workout-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 15px;
+  min-height: 106px;
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 3px rgb(27 33 17 / 3%);
+}
+
+.workout-icon,
+.form-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eef4df;
+  color: #4f6224;
+}
+
+.workout-icon svg { transform: rotate(-24deg); }
+
+.workout-details h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.workout-meta,
+.workout-meta dl,
+.workout-meta dl div,
+.workout-meta time {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.workout-meta { column-gap: 18px; row-gap: 5px; }
+
+.workout-meta dl { gap: 14px; }
+
+.workout-meta dl div,
+.workout-meta time { gap: 5px; }
+
+.workout-meta dt,
+.workout-meta time {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.workout-meta dd {
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.delete-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e9ebe4;
+  border-radius: 9px;
+  background: #fafbf8;
+  color: #62695d;
+}
+
+.delete-button:hover:not(:disabled) {
+  background: #fff1f0;
+  border-color: #f1c8c2;
+  color: #a72b22;
+}
+
+.delete-button:disabled { opacity: .55; }
+
+.form-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(27 33 17 / 4%);
+}
+
+.form-heading { margin-bottom: 22px; }
+
+.form-heading h2 { font-size: 1.25rem; }
+
+.form-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: #242e0f;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+
+.field--title { grid-column: 1 / -1; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #dce0d4;
+  border-radius: 8px;
+  background: #fafbf8;
+  color: var(--ink);
+  font-size: .9rem;
+}
+
+.field input::placeholder {
+  color: #6f7768;
+  opacity: 1;
+}
+
+.field input:focus {
+  outline: 2px solid #87a33e;
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #c9342b;
+  background: #fff8f7;
+}
+
+.field-error {
+  display: block;
+  margin-top: 5px;
+  color: #a22820;
+  font-size: .755rem;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--lime);
+  color: #242e0f;
+  font-size: .89rem;
+  font-weight: 750;
+}
+
+.primary-button:hover:not(:disabled) { background: #c5e84e; }
+.primary-button:disabled { opacity: .6; }
+
+.form-message,
+.workout-details > .error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 11px;
+  border-radius: 7px;
+  font-size: .795rem;
+}
+
+.form-message { padding: 9px; }
+.form-message svg { flex: 0 0 auto; }
+.error-message { color: #a22820; }
+.form-message.error-message { background: #fff2f0; }
+.success-message { background: #f0f5e3; color: #415212; }
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .page-width { width: calc(100% - 40px); }
+  main { padding-top: 22px; }
+  .hero {
+    min-height: 218px;
+    background-size: cover, auto 160%;
+    border-radius: 16px;
+  }
+  .hero-content { padding-inline: 29px; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); gap: 25px; margin-top: 23px; }
+}
+
+@media (max-width: 480px) {
+  .page-width { width: calc(100% - 32px); }
+  .header-inner { min-height: 62px; gap: 9px; }
+  .brand { font-size: .98rem; }
+  .brand-icon { width: 32px; height: 32px; margin-right: 7px; }
+  .nav-link { font-size: .75rem; padding: 6px 8px; gap: 4px; }
+  .hero {
+    min-height: 178px;
+    background-image:
+      linear-gradient(90deg, #141712 1%, rgb(20 23 18 / 85%) 35%, rgb(20 23 18 / 28%) 100%),
+      url("./assets/dumbbell-hero.webp");
+    background-size: cover, auto 137%;
+    background-position: center, 69% center;
+  }
+  .hero-content { padding: 25px 17px; }
+  .hero h1 { font-size: clamp(2.25rem, 9vw, 3.1rem); }
+  .hero p { margin-top: 11px; font-size: .85rem; }
+  .form-card, .workout-card { padding: 15px; }
+  .workout-card { column-gap: 10px; }
+  .workout-icon { width: 35px; height: 35px; }
+  .field input { font-size: 1rem; }
+}

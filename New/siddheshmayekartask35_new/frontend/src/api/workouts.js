@@ -10,7 +10,9 @@ async function request(path = "", options) {
     throw new Error("Could not reach the workout server. Please try again.");
   }
 
-  const isJson = response.headers.get("content-type")?.includes("application/json");
+  const isJson = response.headers
+    .get("content-type")
+    ?.includes("application/json");
 
   if (!isJson) {
     throw new Error("The workout server is unavailable. Please try again.");
@@ -19,7 +21,9 @@ async function request(path = "", options) {
   const data = await response.json();
 
   if (!response.ok) {
-    const error = new Error(data.error || "The request failed. Please try again.");
+    const error = new Error(
+      data.error || "The request failed. Please try again.",
+    );
     error.fields = data.fields;
     throw error;
   }

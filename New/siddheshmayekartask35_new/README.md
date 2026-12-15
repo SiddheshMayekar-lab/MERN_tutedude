@@ -17,7 +17,7 @@ cd backend
 npm ci
 ```
 
-Copy `backend/.env.example` to `backend/.env`. Set `MONGO_URL` to your Atlas connection string, including the database name after the host. Keep `PORT=4000` unless you need a different port.
+Create `backend/.env`. Set `MONGO_URL` to your Atlas connection string, including the database name after the host. Keep `PORT=4000` unless you need a different port.
 
 ```sh
 npm run dev
@@ -38,6 +38,23 @@ npm run dev
 Open the URL printed by Vite, usually `http://localhost:5173`. Vite forwards `/api` to the backend on port 4000. If you changed the backend port, set `WORKOUT_API_TARGET=http://localhost:<port>` in `frontend/.env.local` and restart Vite.
 
 Run `npm run build` in `frontend` to generate the production bundle in `frontend/dist`. With the backend running, `npm run preview` serves that bundle locally.
+
+## Deploy to Vercel
+
+Deploy the frontend and backend as separate Vercel projects from the same Git repository.
+
+| Setting | Frontend project | Backend project |
+| --- | --- | --- |
+| Root Directory | `New/siddheshmayekartask35_new/frontend` | `New/siddheshmayekartask35_new/backend` |
+| Framework Preset | Vite | Express |
+| Build Command | `npm run build` | Framework default |
+| Output Directory | `dist` | Framework default |
+
+Set `MONGO_URL` in the backend project's environment variables. Confirm the backend's `/api/workouts` endpoint returns JSON.
+
+On a `.vercel.app` hostname, the frontend uses the API origin in `frontend/vercel.json`. To use a different backend, set `VITE_API_URL` to its HTTPS origin in the frontend project and redeploy. Update the rewrite destination to use the same backend for requests through the frontend domain.
+
+Deploy the frontend from the branch containing these changes. On `sid_office`, select that branch as the Production Branch or promote its successful deployment to production. Open the deployed frontend and check that the workout history loads.
 
 ## API
 

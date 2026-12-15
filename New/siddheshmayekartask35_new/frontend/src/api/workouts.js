@@ -1,4 +1,11 @@
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+import vercelConfig from "../../vercel.json";
+
+const apiRewrite = vercelConfig.rewrites.find(({ source }) => source === "/api/:path*");
+const vercelApiOrigin = new URL(apiRewrite.destination).origin;
+const defaultApiOrigin = window.location.hostname.endsWith(".vercel.app")
+  ? vercelApiOrigin
+  : "";
+const API_URL = (import.meta.env.VITE_API_URL?.trim() || defaultApiOrigin).replace(/\/+$/, "");
 
 async function request(path = "", options) {
   let response;
